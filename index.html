@@ -1,0 +1,347 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VenueOps Event Command And Guest Experience Console</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="app-shell">
+        <header class="topbar">
+            <div class="brand">
+                <div class="brand-mark">VO</div>
+                <div>
+                    <span>VenueOps</span>
+                    <strong>Event Command Console</strong>
+                </div>
+            </div>
+
+            <nav class="top-nav" aria-label="Dashboard sections">
+                <button class="nav-button active" data-view="command">Command</button>
+                <button class="nav-button" data-view="flow">Guest Flow</button>
+                <button class="nav-button" data-view="team">Team</button>
+                <button class="nav-button" data-view="brief">Brief</button>
+                <button class="nav-button" data-view="setup">Setup</button>
+            </nav>
+
+            <button class="ghost-button" id="liveModeButton" type="button">Start Live Mode</button>
+        </header>
+
+        <section class="hero-card">
+            <div class="hero-copy">
+                <p class="eyebrow">Event Operations Planning</p>
+                <h1>Plan the room, guide the guests, and keep the event calm.</h1>
+                <p>
+                    VenueOps turns event details into a clear run sheet for guest flow, staff roles, vendor readiness, budget checks, and live issue handling.
+                </p>
+
+                <div class="hero-actions">
+                    <button class="primary-button" id="confirmRunSheetButton" type="button">Confirm Run Sheet</button>
+                    <button class="secondary-button" id="exportBriefButton" type="button">Export Event Brief</button>
+                </div>
+            </div>
+
+            <aside class="readiness-panel" aria-label="Event readiness score">
+                <div class="score-ring">
+                    <span id="readinessScore">86%</span>
+                    <small>Readiness</small>
+                </div>
+                <div>
+                    <p class="panel-label">Current Event</p>
+                    <h2>Founder Networking Evening</h2>
+                    <p class="muted">Thursday · 18:00 · Riverside Atrium</p>
+                </div>
+            </aside>
+        </section>
+
+        <section class="metric-row" aria-label="Event summary metrics">
+            <article>
+                <span>Guests</span>
+                <strong id="guestCount">128</strong>
+                <p>Expected attendees</p>
+            </article>
+
+            <article>
+                <span>Budget</span>
+                <strong id="budgetUsed">$4.8k</strong>
+                <p>Of $5.5k planned</p>
+            </article>
+
+            <article>
+                <span>Staff</span>
+                <strong id="staffReady">9/10</strong>
+                <p>Roles assigned</p>
+            </article>
+
+            <article>
+                <span>Open Issues</span>
+                <strong id="openIssues">3</strong>
+                <p>Need owner action</p>
+            </article>
+        </section>
+
+        <section class="view-panel active" id="view-command">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Command View</p>
+                    <h2>Today’s event picture</h2>
+                </div>
+                <button class="text-button" data-action="assign-priority">Assign Priority Owner</button>
+            </div>
+
+            <div class="command-grid">
+                <article class="calm-card">
+                    <h3>Operations Timeline</h3>
+                    <div class="timeline-list" id="timelineList"></div>
+                </article>
+
+                <article class="calm-card">
+                    <h3>Priority Issues</h3>
+                    <div class="issue-list" id="issueList"></div>
+                </article>
+
+                <article class="calm-card cta-card">
+                    <p class="eyebrow">Next Best Action</p>
+                    <h3>Confirm catering arrival window.</h3>
+                    <p>One vendor timing gap can create guest friction. Confirm arrival, setup, and refill owner before live mode starts.</p>
+                    <button class="primary-button slim" data-action="resolve-catering">Mark Catering Checked</button>
+                </article>
+            </div>
+        </section>
+
+        <section class="view-panel" id="view-flow">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Guest Flow</p>
+                    <h2>From arrival to close-out</h2>
+                </div>
+                <button class="text-button" data-action="optimize-flow">Optimize Flow</button>
+            </div>
+
+            <div class="flow-map" id="flowMap"></div>
+
+            <section class="bottom-cta">
+                <div>
+                    <p class="eyebrow">Guest Experience Action</p>
+                    <h2>Reduce wait time before the first guest arrives.</h2>
+                    <p>Use the flow map to spot bottlenecks in check-in, seating, catering, and networking movement.</p>
+                </div>
+                <button class="primary-button" data-action="optimize-flow">Run Flow Check</button>
+            </section>
+        </section>
+
+        <section class="view-panel" id="view-team">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Team Assignments</p>
+                    <h2>Owners, vendors, and handoffs</h2>
+                </div>
+                <button class="text-button" data-action="assign-priority">Balance Team Load</button>
+            </div>
+
+            <div class="team-grid" id="teamGrid"></div>
+
+            <section class="bottom-cta">
+                <div>
+                    <p class="eyebrow">Staffing Action</p>
+                    <h2>Every task needs one clear owner.</h2>
+                    <p>VenueOps keeps the event calm by making each handoff visible before guests arrive.</p>
+                </div>
+                <button class="primary-button" data-action="assign-priority">Review Assignments</button>
+            </section>
+        </section>
+
+        <section class="view-panel" id="view-brief">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Event Brief</p>
+                    <h2>Executive-ready run sheet</h2>
+                </div>
+                <button class="text-button" id="copyBriefButton" type="button">Copy Brief</button>
+            </div>
+
+            <div class="brief-layout">
+                <article class="calm-card">
+                    <h3>Event Summary</h3>
+                    <dl class="brief-list">
+                        <dt>Event</dt><dd>Founder Networking Evening</dd>
+                        <dt>Venue</dt><dd>Riverside Atrium</dd>
+                        <dt>Time</dt><dd>18:00 to 21:30</dd>
+                        <dt>Guests</dt><dd>128 expected</dd>
+                        <dt>Readiness</dt><dd id="briefReadiness">86%</dd>
+                    </dl>
+                </article>
+
+                <article class="calm-card">
+                    <h3>Run Sheet Notes</h3>
+                    <ul class="check-list">
+                        <li>Registration team arrives 45 minutes early.</li>
+                        <li>Catering setup confirmed before doors open.</li>
+                        <li>AV test completed before speaker arrival.</li>
+                        <li>Guest flow owner monitors arrival bottlenecks.</li>
+                        <li>Post-event follow-up list exported after close-out.</li>
+                    </ul>
+                </article>
+            </div>
+
+            <section class="final-cta">
+                <div>
+                    <p class="eyebrow">Launch Decision</p>
+                    <h2>VenueOps is ready to move this event into live operations.</h2>
+                    <p>Confirm the run sheet, assign final issue owners, and switch to live mode when the room is ready.</p>
+                </div>
+                <div class="final-actions">
+                    <button class="primary-button" id="finalLiveButton" type="button">Start Live Mode</button>
+                    <button class="secondary-button" id="finalExportButton" type="button">Export Brief</button>
+                </div>
+            </section>
+        </section>
+
+        <section class="view-panel" id="view-setup">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Event Setup</p>
+                    <h2>Add real event data</h2>
+                </div>
+                <div class="setup-heading-actions">
+                    <button class="text-button" id="startBlankButton" type="button">Start Blank Event</button>
+                    <button class="text-button danger-text-button" id="resetDemoButton" type="button">Reset Demo Data</button>
+                </div>
+            </div>
+
+            <form class="setup-workspace" id="eventSetupForm">
+                <article class="calm-card setup-card">
+                    <h3>Event Basics</h3>
+
+                    <div class="setup-form">
+                        <label>
+                            Event Name
+                            <input id="setupEventName" type="text" placeholder="Founder Networking Evening">
+                        </label>
+
+                        <label>
+                            Venue
+                            <input id="setupVenue" type="text" placeholder="Riverside Atrium">
+                        </label>
+
+                        <label>
+                            Date / Day
+                            <input id="setupDate" type="text" placeholder="Thursday">
+                        </label>
+
+                        <label>
+                            Time
+                            <input id="setupTime" type="text" placeholder="18:00 to 21:30">
+                        </label>
+
+                        <label>
+                            Guest Count
+                            <input id="setupGuests" type="number" min="0" placeholder="128">
+                        </label>
+
+                        <div class="currency-control wide">
+                            <label>
+                                Currency
+                                <input id="setupCurrencySearch" type="text" list="currencyOptions" placeholder="Search country, currency, or code">
+                                <datalist id="currencyOptions"></datalist>
+                            </label>
+
+                            <div class="selected-currency" id="selectedCurrencyPill">
+                                <span id="selectedCurrencySymbol">$</span>
+                                <strong id="selectedCurrencyCode">USD</strong>
+                                <small id="selectedCurrencyName">United States Dollar</small>
+                            </div>
+
+                            <div class="money-row">
+                                <label>
+                                    Full Amount
+                                    <input id="setupBudgetMajor" type="number" min="0" step="1" placeholder="10000">
+                                </label>
+
+                                <label>
+                                    Cents
+                                    <input id="setupBudgetCents" type="number" min="0" max="99" step="1" placeholder="00">
+                                </label>
+                            </div>
+                        </div>
+
+                        <label>
+                            Staff Ready
+                            <input id="setupStaff" type="text" placeholder="9/10">
+                        </label>
+
+                        <label>
+                            Readiness Score
+                            <input id="setupReadiness" type="number" min="0" max="100" placeholder="86">
+                        </label>
+
+                        <label class="wide">
+                            Main Next Action
+                            <textarea id="setupAction" rows="3" placeholder="Confirm catering arrival window."></textarea>
+                        </label>
+                    </div>
+                </article>
+
+                <article class="calm-card setup-card">
+                    <h3>Editable Operations Data</h3>
+
+                    <div class="data-format-grid">
+                        <label>
+                            Timeline
+                            <small>Format: time | title | detail | status</small>
+                            <textarea id="setupTimeline" rows="7"></textarea>
+                        </label>
+
+                        <label>
+                            Issues
+                            <small>Format: title | detail | owner | severity</small>
+                            <textarea id="setupIssues" rows="7"></textarea>
+                        </label>
+
+                        <label>
+                            Guest Flow
+                            <small>Format: step | detail</small>
+                            <textarea id="setupFlow" rows="6"></textarea>
+                        </label>
+
+                        <label>
+                            Team Assignments
+                            <small>Format: role | person | task | load</small>
+                            <textarea id="setupTeam" rows="6"></textarea>
+                        </label>
+                    </div>
+                </article>
+
+                <article class="calm-card setup-card setup-actions-card">
+                    <h3>Save, Export, Or Import</h3>
+                    <p class="muted">Use this section to keep the dashboard practical. You can save the current event in the browser, export it as JSON, or paste JSON back in later.</p>
+
+                    <div class="setup-action-row">
+                        <button class="primary-button" type="submit">Save All Event Data</button>
+                        <button class="secondary-button" id="downloadDataButton" type="button">Download JSON</button>
+                    </div>
+
+                    <label class="json-import-label">
+                        Paste Event JSON
+                        <textarea id="setupImportJson" rows="5" placeholder="Paste exported VenueOps JSON here"></textarea>
+                    </label>
+
+                    <button class="secondary-button" id="loadJsonButton" type="button">Load Pasted JSON</button>
+
+                    <section class="mini-cta">
+                        <p class="eyebrow">Data Action</p>
+                        <h3>Make it your real planning console.</h3>
+                        <p>Start with the basic details, then update the timeline, issues, team, and guest flow. The dashboard will refresh from your data.</p>
+                    </section>
+                </article>
+            </form>
+        </section>
+
+
+<aside class="toast" id="toast" role="status" aria-live="polite"></aside>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
