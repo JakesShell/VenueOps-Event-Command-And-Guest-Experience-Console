@@ -1,63 +1,91 @@
-# Networking-Event
- <h2>Project Overview</h2>
- <p>
-This project involves the planning and execution of a Networking Event aimed at local entrepreneurs to foster collaboration, share ideas, and create business opportunities. The event is designed to bring together innovative minds from various industries to network, learn, and grow their businesses.
-</p>
-<h2>Project Duration</h2>
+﻿# VenueOps Event Command And Guest Experience Console
 
-**2 Weeks**: The project will be executed over a two-week period, ensuring efficient planning and coordination to deliver a successful event.
+## Overview
 
-## Project Goals
+VenueOps is a clean event operations planning console built from the original Networking-Event project.
 
-1. **Facilitate Networking**: Create an environment that encourages meaningful connections among local entrepreneurs.
-2. **Provide Educational Content**: Organize sessions or workshops that address relevant topics in entrepreneurship.
-3. **Gather Feedback**: Collect insights from attendees to improve future events.
+The upgraded project turns a simple event page into a practical internal operations tool for planning guest flow, staff ownership, vendor readiness, budget control, operational issues, and live-event handoff.
 
-## Scope
+## Real-World Use Case
 
-### In-Scope:
-- Venue selection and booking
-- Event marketing and promotion
-- Registration management for participants
-- Coordination of speakers and facilitators
-- On-site logistics management (e.g., seating, materials)
-- Feedback collection post-event
+Event teams often need one calm place to answer:
 
-### Out-of-Scope:
-- Events outside the designated two-week timeframe
-- Catering services (unless specified)
-- Activities not directly related to networking or educational content
+- Is the event ready?
+- Who owns each operational area?
+- Where will guests move next?
+- Which issues need action before doors open?
+- Can the team export a quick event brief?
+- Is the event ready for live mode?
 
-## Benefits
+VenueOps is designed for networking events, workshops, school events, small conferences, launch evenings, and hospitality-style guest experiences.
 
-- **Enhanced Collaboration**: Encourages local entrepreneurs to collaborate and share resources.
-- **Knowledge Sharing**: Provides valuable insights and tips from experienced speakers.
-- **Community Building**: Strengthens the local entrepreneurial community by fostering relationships.
+## Key Features
 
-## Risk Management
+- Event command dashboard
+- Editable event setup tab
+- Start Blank Event workflow
+- Reset Demo Data workflow
+- Readiness score
+- Guest count, budget, staff, and issue metrics
+- Searchable world currency selector
+- Separate full amount and cents fields
+- Browser-based local data saving
+- JSON export and import
+- Exportable event brief
+- Operations timeline
+- Priority issue tracker
+- Guest flow map
+- Team assignment board
+- Brief page with launch decision CTA
+- Live mode toggle
+- Empty states for blank events
+- Clean minimal interface with warm event-operations styling
 
-### Potential Risks:
-1. **Low Attendance**: Risk of not meeting the expected number of attendees.
-   - **Mitigation**: Implement a targeted marketing campaign and utilize social media platforms for outreach.
-   
-2. **Venue Issues**: Problems with the venue, such as double bookings or inadequate facilities.
-   - **Mitigation**: Confirm the booking multiple times and have a backup venue in case of emergencies.
+## Screenshot Gallery
 
-3. **Technical Difficulties**: Issues with audio/visual equipment during presentations.
-   - **Mitigation**: Conduct a technical rehearsal before the event and have a technician on-site.
+### Command Dashboard Blank State
+![VenueOps Command Dashboard Blank State](screenshots/venueops-command-dashboard-blank-state.png)
 
-4. **Speaker Cancellations**: Risk of key speakers canceling last minute.
-   - **Mitigation**: Secure backup speakers and confirm attendance a week prior to the event.
+### Setup Currency Controls
+![VenueOps Setup Currency Controls](screenshots/venueops-setup-currency-controls.png)
 
-## Appendix
+### Guest Flow Empty State CTA
+![VenueOps Guest Flow Empty State CTA](screenshots/venueops-guest-flow-empty-state-cta.png)
 
-### Project Timeline
-- **Week 1**: Planning phase including venue booking, marketing, and speaker coordination.
-- **Week 2**: Final preparations, on-site logistics, and execution of the event.
+### Team Assignments Empty State CTA
+![VenueOps Team Assignments Empty State CTA](screenshots/venueops-team-assignments-empty-state-cta.png)
 
-### Contact Information
-For queries or suggestions related to this project, please reach out to [jacovanrooyen21@gmail.com].
+### Event Brief Launch Decision
+![VenueOps Event Brief Launch Decision](screenshots/venueops-event-brief-launch-decision.png)
 
-## Contributing
+## Tech Stack
 
-Contributions are welcome! If you have ideas, suggestions, or would like to help with future events, please feel free to submit a pull request or open an issue.
+- HTML
+- CSS
+- JavaScript
+- Browser localStorage
+
+## Cloud + AI Direction
+
+This project can connect to a future cloud operations workflow:
+
+1. Event data enters through a cloud form or API.
+2. Event records are stored in a shared cloud database.
+3. Staff assignments and vendor readiness are synced across devices.
+4. AI can recommend timeline, staffing, risk, and guest-flow improvements.
+5. Final briefs can be exported to team communication tools.
+6. Live event mode can connect to alerts, dashboards, and status updates.
+
+## How To Run
+
+Open `index.html` directly in a browser.
+
+No build tools are required.
+
+## Safe Demo Boundary
+
+This is a static portfolio demo using synthetic event data. It does not connect to real guest lists, payment tools, vendor systems, or private customer data.
+
+## Final Project Name
+
+VenueOps-Event-Command-And-Guest-Experience-Console
